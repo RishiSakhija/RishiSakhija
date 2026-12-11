@@ -1,88 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="280" viewBox="0 0 480 280">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 435 205" width="100%" role="img" aria-labelledby="title desc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="title">Tech Intelligence Engine project card</title>
+  <desc id="desc">Vertical AI Discovery and Hybrid Search, using PostgreSQL, OpenSearch, Qdrant and Python.</desc>
   <defs>
-    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#161b22"/>
-      <stop offset="100%" style="stop-color:#0d1117"/>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#00F0FF"/>
     </linearGradient>
-    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#a371f7"/>
-      <stop offset="100%" style="stop-color:#d2a8ff"/>
-    </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <pattern id="dataGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="10" cy="10" r="1" fill="rgba(163,113,247,0.1)"/>
-    </pattern>
+    <clipPath id="card">
+      <rect x="2" y="2" width="431" height="201" rx="12"/>
+    </clipPath>
   </defs>
 
-  <rect width="480" height="280" rx="16" fill="url(#cardBg)" stroke="#30363d" stroke-width="1"/>
-  <rect width="480" height="280" rx="16" fill="url(#dataGrid)"/>
+  <rect x="2" y="2" width="431" height="201" rx="12" fill="#0D1117"/>
 
-  <g transform="translate(24, 24)">
-    <text x="0" y="0" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="url(#accentGradient)" filter="url(#glow)">
-      Tech Intel
-    </text>
-    <text x="0" y="26" font-family="JetBrains Mono, monospace" font-size="11" fill="#8b949e">
-      Automated Dependency & Vulnerability Scanner
-    </text>
-  </g>
-
-  <g transform="translate(24, 70)">
-    <g class="stat-card" transform="translate(0, 0)">
-      <rect x="0" y="0" width="135" height="85" rx="10" fill="#161b22" stroke="#30363d"/>
-      <text x="67.5" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700" fill="#a371f7">247</text>
-      <text x="67.5" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#8b949e">Dependencies</text>
-      <text x="67.5" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#3fb950">12 outdated</text>
-    </g>
-    <g class="stat-card" transform="translate(150, 0)">
-      <rect x="0" y="0" width="135" height="85" rx="10" fill="#161b22" stroke="#30363d"/>
-      <text x="67.5" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700" fill="#f78166">23</text>
-      <text x="67.5" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#8b949e">Vulnerabilities</text>
-      <text x="67.5" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#f85149">3 critical</text>
-    </g>
-    <g class="stat-card" transform="translate(300, 0)">
-      <rect x="0" y="0" width="135" height="85" rx="10" fill="#161b22" stroke="#30363d"/>
-      <text x="67.5" y="28" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700" fill="#3fb950">98.2%</text>
-      <text x="67.5" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#8b949e">Coverage</text>
-      <text x="67.5" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#58a6ff">+2.1% this week</text>
+  <!-- Radar and node mesh -->
+  <g clip-path="url(#card)" fill="none" stroke="#A855F7" stroke-width="1" opacity="0.12">
+    <circle cx="395" cy="65" r="30"/>
+    <circle cx="395" cy="65" r="48"/>
+    <circle cx="395" cy="65" r="66"/>
+    <path d="M 317 65 H 433 M 395 2 V 137"/>
+    <path d="M 300 20 L 345 45 L 395 65 L 420 112 L 362 108 L 345 45 L 372 12 L 424 28 L 395 65 L 362 108"/>
+    <g fill="#A855F7">
+      <circle cx="300" cy="20" r="3"/>
+      <circle cx="345" cy="45" r="3"/>
+      <circle cx="372" cy="12" r="3"/>
+      <circle cx="424" cy="28" r="3"/>
+      <circle cx="420" cy="112" r="3"/>
+      <circle cx="362" cy="108" r="3"/>
     </g>
   </g>
 
-  <g transform="translate(24, 170)">
-    <text x="0" y="0" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#c9d1d9">Repository Health</text>
-    <g transform="translate(0, 20)">
-      <g class="lang-bar" transform="translate(0, 0)">
-        <text x="0" y="13" font-family="JetBrains Mono, monospace" font-size="10" fill="#c9d1d9">rishi-os</text>
-        <rect x="80" y="2" width="200" height="12" rx="6" fill="#21262d"/>
-        <rect x="80" y="2" width="176" height="12" rx="6" fill="#58a6ff" filter="url(#glow)"/>
-        <text x="290" y="13" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#58a6ff">88%</text>
-      </g>
-      <g class="lang-bar" transform="translate(0, 24)">
-        <text x="0" y="13" font-family="JetBrains Mono, monospace" font-size="10" fill="#c9d1d9">tech-intel</text>
-        <rect x="80" y="2" width="200" height="12" rx="6" fill="#21262d"/>
-        <rect x="80" y="2" width="190" height="12" rx="6" fill="#a371f7" filter="url(#glow)"/>
-        <text x="290" y="13" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#a371f7">95%</text>
-      </g>
-      <g class="lang-bar" transform="translate(0, 48)">
-        <text x="0" y="13" font-family="JetBrains Mono, monospace" font-size="10" fill="#c9d1d9">virtual-shelf</text>
-        <rect x="80" y="2" width="200" height="12" rx="6" fill="#21262d"/>
-        <rect x="80" y="2" width="160" height="12" rx="6" fill="#f78166" filter="url(#glow)"/>
-        <text x="290" y="13" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#f78166">80%</text>
-      </g>
-    </g>
+  <!-- Search ping -->
+  <circle cx="395" cy="65" r="2.5" fill="#A855F7" fill-opacity="0.6"/>
+  <circle cx="395" cy="65" r="6" fill="none" stroke="#A855F7" stroke-width="1.5" opacity="0.45">
+    <animate attributeName="r" values="6;22;6" dur="3.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.45;0;0.45" dur="3.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Accent bar and border -->
+  <rect x="2" y="2" width="431" height="3" fill="url(#accent)" clip-path="url(#card)"/>
+  <rect x="2" y="2" width="431" height="201" rx="12" fill="none" stroke="#30363D"/>
+
+  <!-- Header -->
+  <text x="20" y="31" font-size="16" font-weight="bold" fill="#A855F7" textLength="222" lengthAdjust="spacingAndGlyphs">02 // TECH INTEL ENGINE</text>
+  <rect x="301" y="15" width="116" height="22" rx="11" fill="#A855F7" fill-opacity="0.14" stroke="#A855F7"/>
+  <circle cx="315" cy="26" r="3.5" fill="#A855F7">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2.1s" repeatCount="indefinite"/>
+  </circle>
+  <text x="325" y="30" font-size="11" font-weight="bold" fill="#A855F7" textLength="80" lengthAdjust="spacingAndGlyphs">ARCHITECTURE</text>
+
+  <!-- Description -->
+  <text x="20" y="56" font-size="13.5" font-weight="bold" fill="#F0F6FC">Vertical AI Discovery &amp; Hybrid Search</text>
+
+  <g fill="#A855F7">
+    <rect x="21" y="77" width="5" height="5"/>
+    <rect x="21" y="99" width="5" height="5"/>
+    <rect x="21" y="121" width="5" height="5"/>
+  </g>
+  <g font-size="11.5" fill="#8B949E">
+    <text x="34" y="84">Hybrid keyword + vector semantic retrieval</text>
+    <text x="34" y="106">Ingests arXiv, GitHub, HF &amp; RSS sources</text>
+    <text x="34" y="128">13 Design Docs, 10 ADRs, 7-Phase Roadmap</text>
   </g>
 
-  <g transform="translate(24, 240)">
-    <text x="0" y="0" font-family="JetBrains Mono, monospace" font-size="10" fill="#6e7681">
-      Last Scan: 2 hours ago
-    </text>
-    <text x="480" y="0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6e7681">
-      Powered by Dependabot + OSV
-    </text>
+  <!-- Tech stack -->
+  <g fill="#161B22" stroke="#30363D">
+    <rect x="20" y="156" width="86" height="25" rx="5"/>
+    <rect x="114" y="156" width="86" height="25" rx="5"/>
+    <rect x="208" y="156" width="62" height="25" rx="5"/>
+    <rect x="278" y="156" width="62" height="25" rx="5"/>
+  </g>
+  <g font-size="10.5" fill="#A855F7" text-anchor="middle">
+    <text x="63" y="172">PostgreSQL</text>
+    <text x="157" y="172">OpenSearch</text>
+    <text x="239" y="172">Qdrant</text>
+    <text x="309" y="172">Python</text>
   </g>
 </svg>

@@ -1,99 +1,86 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="280" viewBox="0 0 480 280">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 435 205" width="100%" role="img" aria-labelledby="title desc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="title">Rishi-OS project card</title>
+  <desc id="desc">Multi-Agent Operating System with 7 scheduled agents, a 5-LLM fallback router, Supabase and Streamlit.</desc>
   <defs>
-    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#161b22"/>
-      <stop offset="100%" style="stop-color:#0d1117"/>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00FF9C"/>
+      <stop offset="100%" stop-color="#00F0FF"/>
     </linearGradient>
-    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#58a6ff"/>
-      <stop offset="100%" style="stop-color:#a371f7"/>
-    </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <pattern id="circuit" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M0 20 L40 20 M20 0 L20 40" fill="none" stroke="rgba(88,166,255,0.05)" stroke-width="1"/>
-      <circle cx="20" cy="20" r="3" fill="rgba(88,166,255,0.1)"/>
-    </pattern>
+    <clipPath id="card">
+      <rect x="2" y="2" width="431" height="201" rx="12"/>
+    </clipPath>
   </defs>
 
-  <rect width="480" height="280" rx="16" fill="url(#cardBg)" stroke="#30363d" stroke-width="1"/>
-  <rect width="480" height="280" rx="16" fill="url(#circuit)"/>
+  <rect x="2" y="2" width="431" height="201" rx="12" fill="#0D1117"/>
 
-  <g transform="translate(24, 24)">
-    <text x="0" y="0" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" fill="url(#accentGradient)" filter="url(#glow)">
-      rishi-OS
-    </text>
-    <text x="0" y="26" font-family="JetBrains Mono, monospace" font-size="11" fill="#8b949e">
-      Autonomous Agent Runtime
-    </text>
-  </g>
-
-  <g transform="translate(24, 70)">
-    <g class="tag" transform="translate(0, 0)">
-      <rect x="0" y="0" width="120" height="28" rx="6" fill="#21262d" stroke="#30363d"/>
-      <text x="60" y="19" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#58a6ff" font-weight="600">Multi-Agent</text>
-    </g>
-    <g class="tag" transform="translate(130, 0)">
-      <rect x="0" y="0" width="110" height="28" rx="6" fill="#21262d" stroke="#30363d"/>
-      <text x="55" y="19" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#a371f7" font-weight="600">Event-Driven</text>
-    </g>
-    <g class="tag" transform="translate(250, 0)">
-      <rect x="0" y="0" width="100" height="28" rx="6" fill="#21262d" stroke="#30363d"/>
-      <text x="50" y="19" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#3fb950" font-weight="600">Self-Healing</text>
-    </g>
-    <g class="tag" transform="translate(0, 38)">
-      <rect x="0" y="0" width="110" height="28" rx="6" fill="#21262d" stroke="#30363d"/>
-      <text x="55" y="19" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#f78166" font-weight="600">Observable</text>
-    </g>
-    <g class="tag" transform="translate(120, 38)">
-      <rect x="0" y="0" width="120" height="28" rx="6" fill="#21262d" stroke="#30363d"/>
-      <text x="60" y="19" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#d2a8ff" font-weight="600">Policy-As-Code</text>
+  <!-- Circuit lines -->
+  <g clip-path="url(#card)" fill="none" stroke="#00F0FF" stroke-width="1" opacity="0.12">
+    <path d="M 262 2 L 292 32 H 350 L 378 60 H 433"/>
+    <path d="M 300 2 L 318 20 H 372 L 396 44 V 92 L 420 116 H 433"/>
+    <path d="M 340 2 L 366 28 H 433"/>
+    <path d="M 332 32 L 362 62 V 90 L 380 108"/>
+    <path d="M 390 50 l 18 -10 l 18 10 v 20 l -18 10 l -18 -10 Z M 390 50 l 18 10 l 18 -10 M 408 60 v 20"/>
+    <g fill="#00F0FF">
+      <circle cx="350" cy="32" r="2.5"/>
+      <circle cx="380" cy="108" r="2.5"/>
+      <circle cx="396" cy="92" r="2.5"/>
     </g>
   </g>
 
-  <g transform="translate(24, 150)">
-    <circle cx="216" cy="50" r="35" fill="#161b22" stroke="url(#accentGradient)" stroke-width="2" filter="url(#glow)"/>
-    <text x="216" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#58a6ff" font-weight="700">ORCHESTRATOR</text>
-    <text x="216" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#a371f7" font-weight="700">AGENT</text>
+  <!-- Accent bar and border -->
+  <rect x="2" y="2" width="431" height="3" fill="url(#accent)" clip-path="url(#card)"/>
+  <rect x="2" y="2" width="431" height="201" rx="12" fill="none" stroke="#30363D"/>
 
-    <g class="satellite" transform="translate(60, 50)">
-      <circle cx="0" cy="0" r="22" fill="#161b22" stroke="#58a6ff" stroke-width="1.5" opacity="0.8"/>
-      <text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#58a6ff">PLANNER</text>
-      <line x1="35" y1="0" x2="150" y2="0" stroke="#58a6ff" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.5"/>
-    </g>
-    <g class="satellite" transform="translate(216, 110)">
-      <circle cx="0" cy="0" r="22" fill="#161b22" stroke="#a371f7" stroke-width="1.5" opacity="0.8"/>
-      <text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#a371f7">EXECUTOR</text>
-      <line x1="0" y1="35" x2="0" y2="55" stroke="#a371f7" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.5"/>
-    </g>
-    <g class="satellite" transform="translate(372, 50)">
-      <circle cx="0" cy="0" r="22" fill="#161b22" stroke="#3fb950" stroke-width="1.5" opacity="0.8"/>
-      <text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#3fb950">MONITOR</text>
-      <line x1="-150" y1="0" x2="-35" y2="0" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.5"/>
-    </g>
-    <g class="satellite" transform="translate(216, -10)">
-      <circle cx="0" cy="0" r="22" fill="#161b22" stroke="#f78166" stroke-width="1.5" opacity="0.8"/>
-      <text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#f78166">CRITIC</text>
-      <line x1="0" y1="-55" x2="0" y2="-35" stroke="#f78166" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.5"/>
-    </g>
+  <!-- Header -->
+  <text x="20" y="31" font-size="16" font-weight="bold" fill="#00FF9C">01 // RISHI-OS</text>
+  <rect x="311" y="15" width="106" height="22" rx="11" fill="#00FF9C" fill-opacity="0.12" stroke="#00FF9C"/>
+  <circle cx="325" cy="26" r="3.5" fill="#00FF9C">
+    <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="335" y="30" font-size="11" font-weight="bold" fill="#00FF9C" textLength="70" lengthAdjust="spacingAndGlyphs">PRODUCTION</text>
 
-    <circle cx="216" cy="50" r="35" fill="none" stroke="url(#accentGradient)" stroke-width="2" opacity="0.6">
-      <animate attributeName="r" values="35;45;35" dur="2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.6;0;0.6" dur="2s" repeatCount="indefinite"/>
-    </circle>
+  <!-- Description -->
+  <text x="20" y="56" font-size="13.5" font-weight="bold" fill="#F0F6FC">Multi-Agent Operating System</text>
+
+  <g fill="#00FF9C">
+    <rect x="21" y="77" width="5" height="5"/>
+    <rect x="21" y="99" width="5" height="5"/>
+    <rect x="21" y="121" width="5" height="5"/>
+  </g>
+  <g font-size="11.5" fill="#8B949E">
+    <text x="34" y="84">7 scheduled agents + CEO supervisor loop</text>
+    <text x="34" y="106">5-LLM fallback router + SHA-256 dedup</text>
+    <text x="34" y="128">7-table Supabase + Streamlit UI @ $0/mo</text>
   </g>
 
-  <g transform="translate(24, 240)">
-    <text x="0" y="0" font-family="JetBrains Mono, monospace" font-size="10" fill="#6e7681">
-      github.com/RishiSakhija/rishi-os
-    </text>
-    <text x="480" y="0" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6e7681">
-      v0.1.0-alpha
-    </text>
+  <!-- Tech stack -->
+  <g fill="#161B22" stroke="#30363D">
+    <rect x="20" y="156" width="60" height="25" rx="5"/>
+    <rect x="88" y="156" width="110" height="25" rx="5"/>
+    <rect x="206" y="156" width="74" height="25" rx="5"/>
+    <rect x="288" y="156" width="82" height="25" rx="5"/>
+  </g>
+  <g font-size="10.5" fill="#00F0FF" text-anchor="middle">
+    <text x="50" y="172">Python</text>
+    <text x="143" y="172">GitHub Actions</text>
+    <text x="243" y="172">Supabase</text>
+    <text x="329" y="172">Streamlit</text>
+  </g>
+
+  <!-- Heartbeat bars (y and height move together so they grow upward) -->
+  <g fill="#00FF9C">
+    <rect x="412" y="173" width="3" height="8" rx="1">
+      <animate attributeName="height" values="8;20;8" dur="1.2s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="173;161;173" dur="1.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="418" y="165" width="3" height="16" rx="1">
+      <animate attributeName="height" values="16;6;16" dur="1.2s" begin="-0.8s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="165;175;165" dur="1.2s" begin="-0.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="424" y="169" width="3" height="12" rx="1">
+      <animate attributeName="height" values="12;24;12" dur="1.2s" begin="-0.4s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="169;157;169" dur="1.2s" begin="-0.4s" repeatCount="indefinite"/>
+    </rect>
   </g>
 </svg>

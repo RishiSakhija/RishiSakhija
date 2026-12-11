@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 245" width="100%" role="img" aria-labelledby="title desc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="title">GitHub commit telemetry terminal</title>
+  <desc id="desc">Terminal window listing five recent commits.</desc>
+
+  <rect x="2" y="2" width="896" height="241" rx="14" fill="#0D1117"/>
+  <path d="M 2 40 V 16 A 14 14 0 0 1 16 2 H 884 A 14 14 0 0 1 898 16 V 40 Z" fill="#161B22"/>
+  <path d="M 2 40 H 898" stroke="#30363D"/>
+
+  <circle cx="22" cy="19" r="5" fill="#00FF9C">
+    <animate attributeName="opacity" values="1;0.25;1" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+  <text x="38" y="23" font-size="13" font-weight="bold" fill="#00F0FF">&gt; tail -n 5 /var/log/github-commits --live</text>
+  <!-- sync_telemetry.py: set to "SYNCED: LIVE TELEMETRY" after writing real commits -->
+  <text id="sync-badge" x="880" y="23" font-size="11" fill="#8B949E" text-anchor="end">SAMPLE DATA: AWAITING SYNC</text>
+
+  <rect x="4" y="42" width="892" height="24" fill="#00F0FF" opacity="0.03">
+    <animate attributeName="y" from="42" to="210" dur="5s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- sync_telemetry.py: rewrite only the text content of the -repo, -message and -time elements.
+       XML-escape all values. Max lengths: repo 37 characters, message 60 characters. -->
+  <g id="commit-row-1">
+    <text x="20" y="68" font-size="11.5" font-weight="bold" fill="#00FF9C">[COMMIT]</text>
+    <text id="commit-row-1-repo" x="88" y="68" font-size="12" font-weight="bold" fill="#A855F7">RishiSakhija/Rishi-OS</text>
+    <text id="commit-row-1-message" x="368" y="68" font-size="12" fill="#F0F6FC">feat(router): add multi-provider fallback &amp; sha256 dedup</text>
+    <text id="commit-row-1-time" x="880" y="68" font-size="11" fill="#8B949E" text-anchor="end">2h ago</text>
+  </g>
+  <g id="commit-row-2">
+    <text x="20" y="102" font-size="11.5" font-weight="bold" fill="#00FF9C">[COMMIT]</text>
+    <text id="commit-row-2-repo" x="88" y="102" font-size="12" font-weight="bold" fill="#A855F7">RishiSakhija/Tech-Intelligence-Engine</text>
+    <text id="commit-row-2-message" x="368" y="102" font-size="12" fill="#F0F6FC">docs(adr): record hybrid search ranking decision</text>
+    <text id="commit-row-2-time" x="880" y="102" font-size="11" fill="#8B949E" text-anchor="end">5h ago</text>
+  </g>
+  <g id="commit-row-3">
+    <text x="20" y="136" font-size="11.5" font-weight="bold" fill="#00FF9C">[COMMIT]</text>
+    <text id="commit-row-3-repo" x="88" y="136" font-size="12" font-weight="bold" fill="#A855F7">RishiSakhija/Virtual-Shelf</text>
+    <text id="commit-row-3-message" x="368" y="136" font-size="12" fill="#F0F6FC">feat(notes): render mermaid diagrams from transcript</text>
+    <text id="commit-row-3-time" x="880" y="136" font-size="11" fill="#8B949E" text-anchor="end">1d ago</text>
+  </g>
+  <g id="commit-row-4">
+    <text x="20" y="170" font-size="11.5" font-weight="bold" fill="#00FF9C">[COMMIT]</text>
+    <text id="commit-row-4-repo" x="88" y="170" font-size="12" font-weight="bold" fill="#A855F7">RishiSakhija/Rishi-OS</text>
+    <text id="commit-row-4-message" x="368" y="170" font-size="12" fill="#F0F6FC">fix(agents): enforce daily per-agent run caps</text>
+    <text id="commit-row-4-time" x="880" y="170" font-size="11" fill="#8B949E" text-anchor="end">2d ago</text>
+  </g>
+  <g id="commit-row-5">
+    <text x="20" y="204" font-size="11.5" font-weight="bold" fill="#00FF9C">[COMMIT]</text>
+    <text id="commit-row-5-repo" x="88" y="204" font-size="12" font-weight="bold" fill="#A855F7">RishiSakhija/RishiSakhija</text>
+    <text id="commit-row-5-message" x="368" y="204" font-size="12" fill="#F0F6FC">docs(readme): add animated control plane banner</text>
+    <text id="commit-row-5-time" x="880" y="204" font-size="11" fill="#8B949E" text-anchor="end">3d ago</text>
+  </g>
+
+  <text x="20" y="230" font-size="11" fill="#8B949E">rishi@github-actions:~$ awaiting next push event</text>
+  <rect x="340" y="220" width="7" height="13" fill="#00FF9C">
+    <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
+  </rect>
+
+  <rect x="2" y="2" width="896" height="241" rx="14" fill="none" stroke="#30363D"/>
+</svg>

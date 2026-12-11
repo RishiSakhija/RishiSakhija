@@ -1,79 +1,107 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
-  <defs>
-    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#161b22"/>
-      <stop offset="100%" style="stop-color:#0d1117"/>
-    </linearGradient>
-    <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#58a6ff"/>
-      <stop offset="100%" style="stop-color:#a371f7"/>
-    </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-      <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-
-  <rect width="600" height="420" rx="16" fill="url(#cardBg)" stroke="#30363d" stroke-width="1"/>
-
-  <g transform="translate(30, 30)">
-    <text x="0" y="0" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" fill="url(#accentGradient)">
-      ⚡ Agent Orchestration
-    </text>
-    <text x="0" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="#8b949e">
-      Language Distribution Across Autonomous Agents
-    </text>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="100%" role="img" aria-labelledby="title desc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="title">Rishi-OS Multi-Agent Execution Topology</title>
+  <desc id="desc">Seven scheduled agents pass through safety guardrails to a fallback LLM router and then a human-approved control room.</desc>
+  <rect x="2" y="2" width="896" height="336" rx="14" fill="#0D1117" stroke="#30363D"/>
+  <path d="M 2 40 V 16 A 14 14 0 0 1 16 2 H 884 A 14 14 0 0 1 898 16 V 40 Z" fill="#161B22"/>
+  <path d="M 2 40 H 898" stroke="#30363D"/>
+  <text x="20" y="26" font-size="13" font-weight="bold" fill="#00F0FF" text-anchor="start">RISHI-OS // AUTONOMOUS MULTI-AGENT EXECUTION TOPOLOGY</text>
+  <text x="880" y="25" font-size="11" fill="#00FF9C" text-anchor="end">7 AGENTS • 5 PROVIDERS • $0/MO</text>
+  <rect x="24" y="58" width="195" height="252" rx="10" fill="#11161D" stroke="#00F0FF" stroke-opacity="0.7"/>
+  <text x="121.5" y="77" font-size="11" font-weight="bold" fill="#00F0FF" text-anchor="middle">01 // 7 SCHEDULED AGENTS</text>
+  <rect x="248" y="58" width="190" height="252" rx="10" fill="#11161D" stroke="#FFB800" stroke-opacity="0.7"/>
+  <text x="343.0" y="77" font-size="11" font-weight="bold" fill="#FFB800" text-anchor="middle">02 // SAFETY GUARDRAILS</text>
+  <rect x="467" y="58" width="195" height="252" rx="10" fill="#11161D" stroke="#A855F7" stroke-opacity="0.7"/>
+  <text x="564.5" y="77" font-size="11" font-weight="bold" fill="#A855F7" text-anchor="middle">03 // FALLBACK ROUTER</text>
+  <rect x="691" y="58" width="185" height="252" rx="10" fill="#11161D" stroke="#00FF9C" stroke-opacity="0.7"/>
+  <text x="783.5" y="77" font-size="11" font-weight="bold" fill="#00FF9C" text-anchor="middle">04 // CONTROL ROOM</text>
+  <rect x="36" y="88" width="171" height="24" rx="6" fill="#161B22" stroke="#00FF9C"/>
+  <text x="121.5" y="104" font-size="11" font-weight="bold" fill="#00FF9C" text-anchor="middle">CEO Supervisor</text>
+  <rect x="36" y="88" width="171" height="24" rx="6" fill="none" stroke="#00FF9C" stroke-width="1.5">
+    <animate attributeName="x" values="36;31" dur="1.8s" repeatCount="indefinite"/>
+    <animate attributeName="y" values="88;84" dur="1.8s" repeatCount="indefinite"/>
+    <animate attributeName="width" values="171;181" dur="1.8s" repeatCount="indefinite"/>
+    <animate attributeName="height" values="24;32" dur="1.8s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-opacity" values="0.8;0" dur="1.8s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="36" y="119" width="171" height="24" rx="6" fill="#161B22" stroke="#30363D"/>
+  <text x="121.5" y="135" font-size="11" fill="#F0F6FC" text-anchor="middle">Research Agent</text>
+  <rect x="36" y="150" width="171" height="24" rx="6" fill="#161B22" stroke="#30363D"/>
+  <text x="121.5" y="166" font-size="11" fill="#F0F6FC" text-anchor="middle">Growth Coach</text>
+  <rect x="36" y="181" width="171" height="24" rx="6" fill="#161B22" stroke="#30363D"/>
+  <text x="121.5" y="197" font-size="11" fill="#F0F6FC" text-anchor="middle">Summarizing</text>
+  <rect x="36" y="212" width="171" height="24" rx="6" fill="#161B22" stroke="#30363D"/>
+  <text x="121.5" y="228" font-size="11" fill="#F0F6FC" text-anchor="middle">Idea Strategy</text>
+  <rect x="36" y="243" width="171" height="24" rx="6" fill="#161B22" stroke="#30363D"/>
+  <text x="121.5" y="259" font-size="11" fill="#F0F6FC" text-anchor="middle">Packaging</text>
+  <rect x="36" y="274" width="171" height="24" rx="6" fill="#161B22" stroke="#30363D"/>
+  <text x="121.5" y="290" font-size="11" fill="#F0F6FC" text-anchor="middle">Analytics</text>
+  <rect x="260" y="88" width="166" height="48" rx="6" fill="#161B22" stroke="#30363D"/>
+  <rect x="260" y="96" width="3" height="32" fill="#FFB800"/>
+  <text x="344" y="109" font-size="11" fill="#F0F6FC" text-anchor="middle">&lt; 4,000 Char</text>
+  <text x="344" y="124" font-size="11" fill="#F0F6FC" text-anchor="middle">Input Trim</text>
+  <rect x="260" y="142" width="166" height="48" rx="6" fill="#161B22" stroke="#30363D"/>
+  <rect x="260" y="150" width="3" height="32" fill="#FFB800"/>
+  <text x="344" y="163" font-size="11" fill="#F0F6FC" text-anchor="middle">SHA-256</text>
+  <text x="344" y="178" font-size="11" fill="#F0F6FC" text-anchor="middle">Deduplication</text>
+  <rect x="260" y="196" width="166" height="48" rx="6" fill="#161B22" stroke="#30363D"/>
+  <rect x="260" y="204" width="3" height="32" fill="#FFB800"/>
+  <text x="344" y="217" font-size="11" fill="#F0F6FC" text-anchor="middle">Daily Per-Agent</text>
+  <text x="344" y="232" font-size="11" fill="#F0F6FC" text-anchor="middle">Caps</text>
+  <rect x="260" y="250" width="166" height="48" rx="6" fill="#161B22" stroke="#30363D"/>
+  <rect x="260" y="258" width="3" height="32" fill="#FFB800"/>
+  <text x="344" y="271" font-size="11" fill="#F0F6FC" text-anchor="middle">Drafts-Only</text>
+  <text x="344" y="286" font-size="11" fill="#F0F6FC" text-anchor="middle">(Zero Auto-Post)</text>
+  <rect x="479" y="88" width="171" height="36" rx="6" fill="#161B22" stroke="#30363D"/>
+  <text x="489" y="110" font-size="11" fill="#F0F6FC" text-anchor="start">1. DeepSeek API</text>
+  <path d="M 561 125 l 3.5 4 l 3.5 -4 Z" fill="#A855F7"/>
+  <rect x="479" y="131" width="171" height="36" rx="6" fill="#161B22" stroke="#30363D"/>
+  <text x="489" y="153" font-size="11" fill="#F0F6FC" text-anchor="start">2. NVIDIA NIM</text>
+  <path d="M 561 168 l 3.5 4 l 3.5 -4 Z" fill="#A855F7"/>
+  <rect x="479" y="174" width="171" height="36" rx="6" fill="#161B22" stroke="#30363D"/>
+  <text x="489" y="196" font-size="11" fill="#F0F6FC" text-anchor="start">3. Gemini API</text>
+  <path d="M 561 211 l 3.5 4 l 3.5 -4 Z" fill="#A855F7"/>
+  <rect x="479" y="217" width="171" height="36" rx="6" fill="#161B22" stroke="#30363D"/>
+  <text x="489" y="239" font-size="11" fill="#F0F6FC" text-anchor="start">4. Groq Inference</text>
+  <path d="M 561 254 l 3.5 4 l 3.5 -4 Z" fill="#A855F7"/>
+  <rect x="479" y="260" width="171" height="36" rx="6" fill="#161B22" stroke="#30363D"/>
+  <text x="489" y="282" font-size="11" fill="#F0F6FC" text-anchor="start">5. Ollama (Local LLM)</text>
+  <rect x="701" y="98" width="165" height="64" rx="6" fill="#161B22" stroke="#30363D"/>
+  <text x="783.5" y="125" font-size="11" font-weight="bold" fill="#F0F6FC" text-anchor="middle">7-Table Supabase</text>
+  <text x="783.5" y="144" font-size="10" fill="#8B949E" text-anchor="middle">PostgreSQL Datahouse</text>
+  <rect x="701" y="202" width="165" height="64" rx="6" fill="#161B22" stroke="#30363D"/>
+  <text x="783.5" y="229" font-size="11" font-weight="bold" fill="#F0F6FC" text-anchor="middle">Streamlit Control UI</text>
+  <text x="783.5" y="248" font-size="10" fill="#8B949E" text-anchor="middle">Human Approve / Reject</text>
+  <rect x="701" y="276" width="165" height="24" rx="12" fill="#0D1117" stroke="#00FF9C"/>
+  <text x="783.5" y="292" font-size="10" font-weight="bold" fill="#00FF9C" text-anchor="middle">GitHub Actions Cron ($0)</text>
+  <line x1="219" y1="185" x2="248" y2="185" stroke="#30363D" stroke-width="2"/>
+  <g opacity="1">
+    <set attributeName="opacity" to="1" begin="0s" fill="freeze"/>
+    <circle cx="219" cy="185" r="8" fill="#00F0FF" fill-opacity="0.25">
+      <animate attributeName="cx" from="219" to="248" dur="2.2s" begin="0s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="219" cy="185" r="4" fill="#00F0FF" fill-opacity="1">
+      <animate attributeName="cx" from="219" to="248" dur="2.2s" begin="0s" repeatCount="indefinite"/>
+    </circle>
   </g>
-
-  <g transform="translate(0, 30)">
-    <g transform="translate(60, 40)">
-      <text x="0" y="14" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#c9d1d9">Python</text>
-      <text x="480" y="14" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" fill="#8b949e">35.2%</text>
-      <rect x="0" y="22" width="480" height="10" rx="5" fill="#21262d"/>
-      <rect x="0" y="22" width="169" height="10" rx="5" fill="#58a6ff" filter="url(#glow)">
-        <animate attributeName="width" from="0" to="169" dur="1.5s" fill="freeze" begin="0s"/>
-      </rect>
-    </g>
-    <g transform="translate(60, 88)">
-      <text x="0" y="14" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#c9d1d9">TypeScript</text>
-      <text x="480" y="14" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" fill="#8b949e">28.7%</text>
-      <rect x="0" y="22" width="480" height="10" rx="5" fill="#21262d"/>
-      <rect x="0" y="22" width="138" height="10" rx="5" fill="#a371f7" filter="url(#glow)">
-        <animate attributeName="width" from="0" to="138" dur="1.5s" fill="freeze" begin="0.15s"/>
-      </rect>
-    </g>
-    <g transform="translate(60, 136)">
-      <text x="0" y="14" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#c9d1d9">Rust</text>
-      <text x="480" y="14" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" fill="#8b949e">18.4%</text>
-      <rect x="0" y="22" width="480" height="10" rx="5" fill="#21262d"/>
-      <rect x="0" y="22" width="88" height="10" rx="5" fill="#f78166" filter="url(#glow)">
-        <animate attributeName="width" from="0" to="88" dur="1.5s" fill="freeze" begin="0.3s"/>
-      </rect>
-    </g>
-    <g transform="translate(60, 184)">
-      <text x="0" y="14" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#c9d1d9">Go</text>
-      <text x="480" y="14" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" fill="#8b949e">12.1%</text>
-      <rect x="0" y="22" width="480" height="10" rx="5" fill="#21262d"/>
-      <rect x="0" y="22" width="58" height="10" rx="5" fill="#3fb950" filter="url(#glow)">
-        <animate attributeName="width" from="0" to="58" dur="1.5s" fill="freeze" begin="0.45s"/>
-      </rect>
-    </g>
-    <g transform="translate(60, 232)">
-      <text x="0" y="14" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#c9d1d9">Shell</text>
-      <text x="480" y="14" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" fill="#8b949e">5.6%</text>
-      <rect x="0" y="22" width="480" height="10" rx="5" fill="#21262d"/>
-      <rect x="0" y="22" width="27" height="10" rx="5" fill="#d2a8ff" filter="url(#glow)">
-        <animate attributeName="width" from="0" to="27" dur="1.5s" fill="freeze" begin="0.6s"/>
-      </rect>
-    </g>
+  <line x1="438" y1="185" x2="467" y2="185" stroke="#30363D" stroke-width="2"/>
+  <g opacity="0">
+    <set attributeName="opacity" to="1" begin="0.7s" fill="freeze"/>
+    <circle cx="438" cy="185" r="8" fill="#FFB800" fill-opacity="0.25">
+      <animate attributeName="cx" from="438" to="467" dur="2.2s" begin="0.7s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="438" cy="185" r="4" fill="#FFB800" fill-opacity="1">
+      <animate attributeName="cx" from="438" to="467" dur="2.2s" begin="0.7s" repeatCount="indefinite"/>
+    </circle>
   </g>
-
-  <g transform="translate(30, 380)">
-    <text x="0" y="0" font-family="JetBrains Mono, monospace" font-size="10" fill="#6e7681">
-      Updated: 2026-12-11 16:36 UTC
-    </text>
+  <line x1="662" y1="185" x2="691" y2="185" stroke="#30363D" stroke-width="2"/>
+  <g opacity="0">
+    <set attributeName="opacity" to="1" begin="1.4s" fill="freeze"/>
+    <circle cx="662" cy="185" r="8" fill="#00FF9C" fill-opacity="0.25">
+      <animate attributeName="cx" from="662" to="691" dur="2.2s" begin="1.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="662" cy="185" r="4" fill="#00FF9C" fill-opacity="1">
+      <animate attributeName="cx" from="662" to="691" dur="2.2s" begin="1.4s" repeatCount="indefinite"/>
+    </circle>
   </g>
 </svg>

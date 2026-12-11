@@ -29,119 +29,95 @@ agent_architect:
 ## `> orchestrator.status`
 
 <p align="center">
-  <img src="./assets/agent-orchestration.svg" alt="Agent Orchestration — Language Distribution" width="100%" />
+  <img src="./assets/agent-orchestration.svg" alt="Rishi-OS Multi-Agent Execution Topology" width="100%" />
 </p>
 
-**Multi-Agent Pipeline** · `Planner → Retriever → Executor → Critic → Memory`  
-**Provider Routing** · `OpenAI ↔ Anthropic ↔ Groq ↔ Local (Ollama)` with circuit-breaker fallbacks  
-**Guardrails** · `Token budgets · Output schemas · PII redaction · Human-in-the-loop gates`  
-**Observability** · `Structured JSON logs · Span traces · Cost counters · Drift alerts`
+| Layer | Component | Details |
+|-------|-----------|---------|
+| **01 — Scheduled Agents** | 7 agents + CEO Supervisor | Research, Growth Coach, Summarizing, Idea Strategy, Packaging, Analytics, Publishing |
+| **02 — Safety Guardrails** | Input trim, SHA-256 dedup, daily caps, drafts-only | <4k chars, zero auto-post, per-agent quotas |
+| **03 — Fallback Router** | 5 providers in priority order | DeepSeek → NVIDIA NIM → Gemini → Groq → Ollama (local) |
+| **04 — Control Room** | Human-in-the-loop approval | 7-table Supabase (PostgreSQL) + Streamlit UI via GitHub Actions cron |
 
 ---
 
 ## `> projects.index`
 
-### `rishi-os` — Autonomous Agent Runtime
+### `01 // Rishi-OS` — Multi-Agent Operating System
 <p align="center">
-  <img src="./assets/card-rishi-os.svg" alt="rishi-os — Autonomous Agent Runtime" width="100%" />
+  <img src="./assets/card-rishi-os.svg" alt="Rishi-OS Project Card" width="100%" />
 </p>
 
-**Pure-Python orchestration kernel** — no LangChain, no AutoGen, no crewAI.  
-- **Planner**: LLM-driven task decomposition with dependency graph validation  
-- **Retriever**: Hybrid search (BM25 + dense embeddings) with recursive reranking  
-- **Executor**: Sandboxed tool calls (Python REPL, HTTP, shell) with timeout & resource limits  
-- **Critic**: Self-consistency voting + semantic equivalence checks before commit  
-- **Memory**: Append-only event log (JSONL) + vector index (FAISS) + SQLite KV store  
-- **Policy Engine**: OPA/Rego rules for allow/deny, cost caps, data egress controls  
+**Production-ready autonomous agent runtime** — no LangChain, no AutoGen, no crewAI. Pure Python.
 
-```python
-# Minimal agent loop — zero framework deps
-async def run_agent(goal: str, ctx: Context) -> Result:
-    plan = await planner.decompose(goal, ctx)
-    for step in plan.steps:
-        evidence = await retriever.fetch(step.query, ctx)
-        output = await executor.run(step.tool, step.args, evidence)
-        verdict = await critic.evaluate(step, output, ctx)
-        if not verdict.passed:
-            return Result.failed(verdict.reason)
-        ctx.memory.append(output)
-    return Result.success(ctx.memory)
-```
+- **7 scheduled agents** with CEO supervisor orchestration loop
+- **5-LLM fallback router** with automatic provider failover (DeepSeek → NVIDIA NIM → Gemini → Groq → Ollama)
+- **Safety-first guardrails**: <4k char input trims, SHA-256 deduplication, daily per-agent caps, drafts-only mode (zero auto-post)
+- **Data layer**: 7-table Supabase (PostgreSQL) for agent runs, content, embeddings, approvals
+- **Control UI**: Streamlit dashboard for human approve/reject, live metrics, cost tracking
+- **Infrastructure**: GitHub Actions cron @ **$0/mo** — no cloud VMs, no managed services
 
-🔗 **Repo**: `github.com/RishiSakhija/rishi-os` · **Status**: `v0.2-alpha` · **License**: `MIT`
+**Stack**: `Python` · `GitHub Actions` · `Supabase` · `Streamlit`
 
 ---
 
-### `tech-intel` — Automated Dependency & Vulnerability Intelligence
+### `02 // Tech Intel Engine` — Vertical AI Discovery & Hybrid Search
 <p align="center">
-  <img src="./assets/card-tech-intel.svg" alt="tech-intel — Security Intelligence Dashboard" width="100%" />
+  <img src="./assets/card-tech-intel.svg" alt="Tech Intelligence Engine Project Card" width="100%" />
 </p>
 
-**Zero-cost security posture** across all repositories — runs on GitHub Actions free tier.  
-- **OSV + GitHub Advisory** ingestion with CVE enrichment (CVSS, EPSS, exploit availability)  
-- **Dependabot-class PR automation**: grouped updates, semantic version filtering, auto-merge on green CI  
-- **License compliance**: SPDX scanning, copyleft flagging, SBOM generation (CycloneDX/SPDX)  
-- **Supply chain**: Sigstore keyless signing, SLSA provenance, artifact attestations  
-- **Dashboard**: Per-repo health score, trend sparklines, SLA breach alerts (Slack/Email)  
+**Hybrid retrieval engine** for vertical AI/ML knowledge discovery — keyword + vector semantic search.
 
-```yaml
-# .github/workflows/tech-intel.yml (excerpt)
-schedule: ["0 6 * * *"]  # daily 06:00 UTC
-jobs:
-  scan:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: google/osv-scanner@v1
-        with: { format: sarif, output: osv.sarif }
-      - uses: github/codeql-action/upload-sarif@v3
-        with: { sarif_file: osv.sarif }
-```
+- **Hybrid search**: BM25 keyword + dense vector retrieval with cross-encoder reranking
+- **Multi-source ingestion**: arXiv, GitHub, Hugging Face papers, RSS feeds → unified index
+- **Architecture**: 13 Design Docs, 10 ADRs, 7-phase implementation roadmap
+- **Vector stores**: Qdrant for embeddings, OpenSearch for full-text, PostgreSQL for metadata
+- **Content-addressed caching** with provider swap capability (Gemini ↔ Groq ↔ Local)
 
-🔗 **Repo**: `github.com/RishiSakhija/tech-intel` · **Status**: `production` · **License**: `Apache-2.0`
+**Stack**: `PostgreSQL` · `OpenSearch` · `Qdrant` · `Python`
 
 ---
 
-### `virtual-shelf` — Curated Knowledge Base & Artifact Registry
+### `03 // Virtual Shelf` — Lecture-to-Notes & Diagram Pipeline
 <p align="center">
-  <img src="./assets/card-virtual-shelf.svg" alt="virtual-shelf — Knowledge Base & Artifacts" width="100%" />
+  <img src="./assets/card-virtual-shelf.svg" alt="Virtual Shelf Project Card" width="100%" />
 </p>
 
-**Personal library → production artifacts** — every book, paper, and config is queryable.  
-- **Books & Papers**: 60+ entries with chapter-level summaries, key quotes, cross-references  
-- **Terraform Modules**: 18 battle-tested modules (VPC, EKS/GKE, RDS, IAM, WAF, Observability)  
-- **Kubernetes Manifests**: Helm charts + Kustomize overlays for 22 services (ingress, cert-manager, external-dns, monitoring stack)  
-- **eBPF Tooling**: bpftrace one-liners, bcc scripts, Cilium network policies — kernel-level observability  
-- **Chaos Experiments**: LitmusChaos + Chaos Mesh scenarios (pod kill, network partition, CPU hog, DNS failure)  
-- **Search**: Local vector index (sentence-transformers) + SQLite FTS5 for instant recall  
+**Automated knowledge extraction pipeline** — YouTube/PDFs → structured notes + Mermaid diagrams.
 
-```
-virtual-shelf/
-├── books/           # markdown + frontmatter (title, author, tags, rating, summary)
-├── papers/          # arXiv/ACM/IEEE with PDF mirrors + extracted sections
-├── terraform/       # modules/ (aws, gcp, azure) + examples/ + test/
-├── k8s/             # base/ + overlays/{dev,staging,prod} + helm/
-├── ebpf/            # traces/ + scripts/ + policies/
-└── chaos/           # experiments/ + results/ + runbooks/
-```
+- **Source agnostic**: YouTube transcripts, PDF uploads, raw text → unified processing
+- **LLM-powered**: Structured note generation with section hierarchy, key concepts, action items
+- **Visual diagrams**: Auto-generated Mermaid.js flowcharts, sequence diagrams, architecture graphs
+- **Content-addressed cache**: SHA-256 keys prevent reprocessing; provider swap (Gemini ↔ Groq) on failure
+- **Active build** — extending to Notion sync, Obsidian export, Anki card generation
 
-🔗 **Repo**: `github.com/RishiSakhija/virtual-shelf` · **Status**: `active` · **License**: `CC-BY-4.0`
+**Stack**: `Python` · `Gemini API` · `Groq` · `Mermaid.js`
+
+---
+
+## `> telemetry.live`
+
+<p align="center">
+  <img src="./assets/live-commits.svg" alt="Live GitHub Commit Telemetry" width="100%" />
+</p>
+
+> **Terminal output** — Recent commits across Rishi-OS, Tech-Intelligence-Engine, Virtual-Shelf, and this profile repo.  
+> The `SAMPLE DATA: AWAITING SYNC` badge switches to `SYNCED: LIVE TELEMETRY` when `sync_telemetry.py` pushes real commit data.
 
 ---
 
 ## `> stack.current`
 
-| Layer | Technologies |
-|-------|--------------|
-| **Languages** | Python 3.11+, TypeScript 5+, Rust 1.75+, Go 1.22, Bash |
-| **LLM / AI** | OpenAI API, Anthropic API, Groq, Ollama, vLLM, Hugging Face, LangGraph (custom), sentence-transformers |
-| **Vector / Search** | FAISS, Chroma, SQLite-vec, BM25 (rank-bm25), hybrid reranking (cross-encoder) |
-| **Orchestration** | Kubernetes (k3s/kind), Docker, containerd, systemd, GitHub Actions (self-hosted runners) |
-| **Infrastructure** | Terraform, Pulumi (Python), Helm, Kustomize, ArgoCD, Flux |
-| **Observability** | OpenTelemetry, Prometheus, Grafana, Loki, Tempo, Pyroscope, eBPF (bpftrace, bcc, Cilium) |
-| **Security** | OPA/Gatekeeper, Kyverno, Cosign, Syft, Grype, Trivy, OSV-Scanner, SLSA |
-| **Data** | PostgreSQL, SQLite, Redis, DuckDB, ClickHouse, SurrealDB |
-| **Messaging** | NATS, Redis Streams, Kafka (KRaft), gRPC, ConnectRPC, WebSockets |
+| Category | Technologies |
+|----------|--------------|
+| **Languages** | Python 3.11+, TypeScript, SQL, Bash |
+| **LLM / AI** | DeepSeek, NVIDIA NIM, Gemini, Groq, Ollama (local), sentence-transformers |
+| **Vector / Search** | Qdrant, OpenSearch, FAISS, BM25 (rank-bm25), cross-encoder reranking |
+| **Orchestration** | GitHub Actions (cron), Supabase Edge Functions, custom Python scheduler |
+| **Data** | PostgreSQL (Supabase), SQLite (local), JSONL (event logs) |
+| **Observability** | Streamlit dashboards, structured JSON logs, cost/token counters |
+| **Frontend** | Streamlit, Mermaid.js, HTML/CSS (static) |
+| **Infra** | GitHub Actions (free tier), Supabase (free tier), zero cloud VMs |
 
 ---
 
@@ -167,5 +143,5 @@ virtual-shelf/
 </p>
 
 <p align="center">
-  <sub>🤖 Pure-static profile — no Actions, no tokens, no cron. SVGs in <code>assets/</code> are hand-crafted, versioned, and always in sync.</sub>
+  <sub>🤖 Pure-static profile — all SVGs in <code>assets/</code> are versioned, hand-crafted, and always in sync.</sub>
 </p>
