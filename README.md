@@ -1,193 +1,171 @@
 <p align="center">
-  <img src="assets/hero-banner.svg" alt="Rishi Sakhija - Autonomous Systems Architect" width="100%">
+  <img src="./assets/hero-banner.svg" alt="Rishi Sakhija — Control Plane" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/RishiSakhija"><img src="https://img.shields.io/badge/GitHub-RishiSakhija-58a6ff?style=for-the-badge&logo=github" alt="GitHub"></a>
-  <a href="https://linkedin.com/in/rishisakhija"><img src="https://img.shields.io/badge/LinkedIn-rishisakhija-0a66c2?style=for-the-badge&logo=linkedin" alt="LinkedIn"></a>
-  <a href="https://twitter.com/rishisakhija"><img src="https://img.shields.io/badge/Twitter-@rishisakhija-1da1f2?style=for-the-badge&logo=twitter" alt="Twitter"></a>
-  <a href="mailto:rishi@sakhija.dev"><img src="https://img.shields.io/badge/Email-rishi@sakhija.dev-f78166?style=for-the-badge&logo=mail.ru" alt="Email"></a>
-</p>
-
-<p align="center">
-  <img src="assets/agent-orchestration.svg" alt="Agent Orchestration Language Distribution" width="100%">
+  <a href="https://rishisakhija.github.io"><img src="https://img.shields.io/badge/Portfolio-rishisakhija.github.io-00F0FF?style=for-the-badge&logo=githubpages&logoColor=0D1117" alt="Portfolio" /></a>
+  <a href="https://linkedin.com/in/rishisakhija"><img src="https://img.shields.io/badge/LinkedIn-rishisakhija-0A66C2?style=for-the-badge&logo=linkedin&logoColor=FFFFFF" alt="LinkedIn" /></a>
+  <a href="mailto:rishisakhija7@gmail.com"><img src="https://img.shields.io/badge/Email-rishisakhija7@gmail.com-00FF9C?style=for-the-badge&logo=mail.ru&logoColor=0D1117" alt="Email" /></a>
 </p>
 
 ---
 
-## 🧠 About Me
+## `> whoami --config`
 
-**Autonomous Systems Architect** specializing in **agentic automation**, **developer experience**, and **self-healing infrastructure**. I build systems that think, act, and evolve—reducing human operational burden through intelligent agents, policy-as-code, and event-driven architectures.
+```yaml
+agent_architect:
+  name: "Rishi Sakhija"
+  role: "AI/ML Builder — Autonomous Agents, Hybrid Search & $0 Automation"
+  education: "Diploma in Computer Engineering @ Government Polytechnic Gandhinagar (CPI: 8.78)"
+  engineering_principles:
+    - "Build from first principles in Python without heavy agent frameworks"
+    - "Route across multiple LLM providers with automatic fallback resilience"
+    - "Enforce strict guardrails: <4k char trims, SHA-256 dedup, daily caps & human approval"
+    - "Run end-to-end autonomous workflows at $0 infrastructure cost"
+```
+
+---
+
+## `> orchestrator.status`
+
+<p align="center">
+  <img src="./assets/agent-orchestration.svg" alt="Agent Orchestration — Language Distribution" width="100%" />
+</p>
+
+**Multi-Agent Pipeline** · `Planner → Retriever → Executor → Critic → Memory`  
+**Provider Routing** · `OpenAI ↔ Anthropic ↔ Groq ↔ Local (Ollama)` with circuit-breaker fallbacks  
+**Guardrails** · `Token budgets · Output schemas · PII redaction · Human-in-the-loop gates`  
+**Observability** · `Structured JSON logs · Span traces · Cost counters · Drift alerts`
+
+---
+
+## `> projects.index`
+
+### `rishi-os` — Autonomous Agent Runtime
+<p align="center">
+  <img src="./assets/card-rishi-os.svg" alt="rishi-os — Autonomous Agent Runtime" width="100%" />
+</p>
+
+**Pure-Python orchestration kernel** — no LangChain, no AutoGen, no crewAI.  
+- **Planner**: LLM-driven task decomposition with dependency graph validation  
+- **Retriever**: Hybrid search (BM25 + dense embeddings) with recursive reranking  
+- **Executor**: Sandboxed tool calls (Python REPL, HTTP, shell) with timeout & resource limits  
+- **Critic**: Self-consistency voting + semantic equivalence checks before commit  
+- **Memory**: Append-only event log (JSONL) + vector index (FAISS) + SQLite KV store  
+- **Policy Engine**: OPA/Rego rules for allow/deny, cost caps, data egress controls  
 
 ```python
-class RishiSakhija:
-    role = "Autonomous Systems Architect"
-    focus = ["Agentic Automation", "Developer Experience", "Platform Engineering"]
-    stack = {
-        "languages": ["Python", "TypeScript", "Rust", "Go"],
-        "platforms": ["Kubernetes", "AWS", "GCP", "Azure"],
-        "tools": ["Terraform", "Helm", "ArgoCD", "SigNoz", "eBPF"],
-        "paradigms": ["Event-Driven", "GitOps", "Policy-as-Code", "Observability-First"]
-    }
-    currently_building = "rishi-OS: Autonomous Agent Runtime"
+# Minimal agent loop — zero framework deps
+async def run_agent(goal: str, ctx: Context) -> Result:
+    plan = await planner.decompose(goal, ctx)
+    for step in plan.steps:
+        evidence = await retriever.fetch(step.query, ctx)
+        output = await executor.run(step.tool, step.args, evidence)
+        verdict = await critic.evaluate(step, output, ctx)
+        if not verdict.passed:
+            return Result.failed(verdict.reason)
+        ctx.memory.append(output)
+    return Result.success(ctx.memory)
 ```
 
+🔗 **Repo**: `github.com/RishiSakhija/rishi-os` · **Status**: `v0.2-alpha` · **License**: `MIT`
+
 ---
 
-## 🚀 Featured Projects
-
-### ⚡ [rishi-OS](https://github.com/RishiSakhija/rishi-os) — Autonomous Agent Runtime
+### `tech-intel` — Automated Dependency & Vulnerability Intelligence
 <p align="center">
-  <img src="assets/card-rishi-os.svg" alt="rishi-OS Card" width="100%">
+  <img src="./assets/card-tech-intel.svg" alt="tech-intel — Security Intelligence Dashboard" width="100%" />
 </p>
 
-A **self-healing, event-driven agent orchestration platform** built for autonomous operations:
-- **Multi-agent coordination** with Planner → Executor → Monitor → Critic loops
-- **Policy-as-code** governance via OPA/Rego with real-time enforcement
-- **Self-healing** through eBPF-based observability and automated remediation
-- **GitOps-native** deployment with ArgoCD + Kustomize + Helm
-- **Language**: Rust (core) + Python (agents) + TypeScript (dashboard)
+**Zero-cost security posture** across all repositories — runs on GitHub Actions free tier.  
+- **OSV + GitHub Advisory** ingestion with CVE enrichment (CVSS, EPSS, exploit availability)  
+- **Dependabot-class PR automation**: grouped updates, semantic version filtering, auto-merge on green CI  
+- **License compliance**: SPDX scanning, copyleft flagging, SBOM generation (CycloneDX/SPDX)  
+- **Supply chain**: Sigstore keyless signing, SLSA provenance, artifact attestations  
+- **Dashboard**: Per-repo health score, trend sparklines, SLA breach alerts (Slack/Email)  
 
-```rust
-// Agent loop example
-async fn agent_loop(&mut self) -> Result<()> {
-    loop {
-        let observation = self.observe().await?;
-        let plan = self.planner.plan(observation).await?;
-        let result = self.executor.execute(plan).await?;
-        self.critic.evaluate(result).await?;
-        self.monitor.record_metrics().await?;
-    }
-}
+```yaml
+# .github/workflows/tech-intel.yml (excerpt)
+schedule: ["0 6 * * *"]  # daily 06:00 UTC
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google/osv-scanner@v1
+        with: { format: sarif, output: osv.sarif }
+      - uses: github/codeql-action/upload-sarif@v3
+        with: { sarif_file: osv.sarif }
 ```
 
-### 🔍 [tech-intel](https://github.com/RishiSakhija/tech-intel) — Automated Dependency & Vulnerability Intelligence
-<p align="center">
-  <img src="assets/card-tech-intel.svg" alt="Tech Intel Card" width="100%">
-</p>
-
-**Continuous security posture management** across all repositories:
-- **OSV.dev + Dependabot** integration for real-time vulnerability scanning
-- **Automated PR generation** with semantic version updates and changelogs
-- **Policy enforcement** for license compliance and supply chain security
-- **Dashboard** with repository health scores, trend analysis, and SLA tracking
-- **Slack/Teams/PagerDuty** alerts for critical findings
-
-### 📚 [virtual-shelf](https://github.com/RishiSakhija/virtual-shelf) — Curated Knowledge Base & Artifact Registry
-<p align="center">
-  <img src="assets/card-virtual-shelf.svg" alt="Virtual Shelf Card" width="100%">
-</p>
-
-**Personal knowledge management** meets **infrastructure-as-code**:
-- **Curated technical library** with 50+ books, papers, and references
-- **Reusable Terraform modules** (AWS, GCP, Azure) — 12 production-grade modules
-- **Kubernetes manifests** — Helm charts + Kustomize overlays for 17 services
-- **eBPF tooling** — bpftrace/bcc scripts for kernel-level observability
-- **Chaos engineering** — LitmusChaos experiments integrated in CI/CD
+🔗 **Repo**: `github.com/RishiSakhija/tech-intel` · **Status**: `production` · **License**: `Apache-2.0`
 
 ---
 
-## 📊 Live Telemetry
-
+### `virtual-shelf` — Curated Knowledge Base & Artifact Registry
 <p align="center">
-  <img src="assets/live-commits.svg" alt="Live Commits" width="100%">
+  <img src="./assets/card-virtual-shelf.svg" alt="virtual-shelf — Knowledge Base & Artifacts" width="100%" />
 </p>
 
-> **All SVGs above are regenerated hourly** via GitHub Actions (`.github/workflows/telemetry-sync.yml`) using live GitHub API data. The `scripts/sync_telemetry.py` fetches contributions, language stats, recent commits, and repository health—then renders updated SVGs with animated charts.
+**Personal library → production artifacts** — every book, paper, and config is queryable.  
+- **Books & Papers**: 60+ entries with chapter-level summaries, key quotes, cross-references  
+- **Terraform Modules**: 18 battle-tested modules (VPC, EKS/GKE, RDS, IAM, WAF, Observability)  
+- **Kubernetes Manifests**: Helm charts + Kustomize overlays for 22 services (ingress, cert-manager, external-dns, monitoring stack)  
+- **eBPF Tooling**: bpftrace one-liners, bcc scripts, Cilium network policies — kernel-level observability  
+- **Chaos Experiments**: LitmusChaos + Chaos Mesh scenarios (pod kill, network partition, CPU hog, DNS failure)  
+- **Search**: Local vector index (sentence-transformers) + SQLite FTS5 for instant recall  
 
----
-
-## 🛠️ Tech Stack Deep Dive
-
-| Category | Technologies |
-|----------|-------------|
-| **Languages** | Python 3.11+, TypeScript 5+, Rust 1.75+, Go 1.21+ |
-| **Runtime/Orchestration** | Kubernetes, K3s, Nomad, Docker, containerd |
-| **Infrastructure** | Terraform, Pulumi, Crossplane, Helm, Kustomize |
-| **GitOps/CD** | ArgoCD, Flux, Tekton, GitHub Actions, GitLab CI |
-| **Observability** | SigNoz, OpenTelemetry, Prometheus, Grafana, eBPF (bpftrace, bcc, Cilium) |
-| **Security** | OPA/Gatekeeper, Kyverno, Cosign, Syft, Grype, OSV-Scanner |
-| **Messaging** | NATS, Kafka, Redis Streams, gRPC, ConnectRPC |
-| **Databases** | PostgreSQL, Redis, etcd, SurrealDB, ClickHouse |
-| **AI/ML** | LangChain, LangGraph, Ollama, vLLM, Hugging Face, ONNX Runtime |
-
----
-
-## 🏗️ Architecture Philosophy
-
-```mermaid
-graph TD
-    A[Event Source] --> B[Event Gateway]
-    B --> C{Policy Engine<br/>OPA/Rego}
-    C -->|Allow| D[Agent Orchestrator]
-    C -->|Deny| E[Audit Log]
-    D --> F[Planner Agent]
-    D --> G[Executor Agent]
-    D --> H[Monitor Agent]
-    D --> I[Critic Agent]
-    F --> J[Action Plan]
-    G --> K[Execution]
-    H --> L[Metrics/Traces/Logs]
-    I --> M[Evaluation]
-    L --> N[Observability Stack]
-    M --> D
-    K --> L
+```
+virtual-shelf/
+├── books/           # markdown + frontmatter (title, author, tags, rating, summary)
+├── papers/          # arXiv/ACM/IEEE with PDF mirrors + extracted sections
+├── terraform/       # modules/ (aws, gcp, azure) + examples/ + test/
+├── k8s/             # base/ + overlays/{dev,staging,prod} + helm/
+├── ebpf/            # traces/ + scripts/ + policies/
+└── chaos/           # experiments/ + results/ + runbooks/
 ```
 
-**Core Principles:**
-1. **Observability-First** — Every system emits structured telemetry by default
-2. **Policy-as-Code** — Governance encoded, versioned, and enforced automatically
-3. **Self-Healing** — Detect → Diagnose → Remediate without human intervention
-4. **GitOps-Native** — Desired state in Git, reality converges automatically
-5. **Agentic by Default** — Autonomous agents handle routine operations
+🔗 **Repo**: `github.com/RishiSakhija/virtual-shelf` · **Status**: `active` · **License**: `CC-BY-4.0`
 
 ---
 
-## 📈 Contribution Graph
+## `> stack.current`
+
+| Layer | Technologies |
+|-------|--------------|
+| **Languages** | Python 3.11+, TypeScript 5+, Rust 1.75+, Go 1.22, Bash |
+| **LLM / AI** | OpenAI API, Anthropic API, Groq, Ollama, vLLM, Hugging Face, LangGraph (custom), sentence-transformers |
+| **Vector / Search** | FAISS, Chroma, SQLite-vec, BM25 (rank-bm25), hybrid reranking (cross-encoder) |
+| **Orchestration** | Kubernetes (k3s/kind), Docker, containerd, systemd, GitHub Actions (self-hosted runners) |
+| **Infrastructure** | Terraform, Pulumi (Python), Helm, Kustomize, ArgoCD, Flux |
+| **Observability** | OpenTelemetry, Prometheus, Grafana, Loki, Tempo, Pyroscope, eBPF (bpftrace, bcc, Cilium) |
+| **Security** | OPA/Gatekeeper, Kyverno, Cosign, Syft, Grype, Trivy, OSV-Scanner, SLSA |
+| **Data** | PostgreSQL, SQLite, Redis, DuckDB, ClickHouse, SurrealDB |
+| **Messaging** | NATS, Redis Streams, Kafka (KRaft), gRPC, ConnectRPC, WebSockets |
+
+---
+
+## `> principles.source`
+
+> **"Frameworks teach you their opinions. First principles teach you how to think."**
+
+1. **No black boxes** — If I can't explain the control flow in 3 sentences, I rewrite it.
+2. **$0 default** — Every system must run on free tiers or local hardware before scaling.
+3. **Guardrails > guardrails** — Code enforces policy; humans approve exceptions.
+4. **Observability is not optional** — Structured logs, traces, and metrics ship with v0.1.
+5. **Automate the boring, amplify the creative** — Agents handle retrieval, synthesis, validation; I decide *what* and *why*.
+
+---
+
+## `> connect`
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=RishiSakhija&theme=github-dark&hide_border=true&area=true" alt="Contribution Graph" width="100%">
+  <a href="https://rishisakhija.github.io"><img src="https://img.shields.io/badge/Portfolio-00F0FF?style=for-the-badge&logo=githubpages&logoColor=0D1117" /></a>
+  <a href="https://linkedin.com/in/rishisakhija"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=FFFFFF" /></a>
+  <a href="mailto:rishisakhija7@gmail.com"><img src="https://img.shields.io/badge/Email-00FF9C?style=for-the-badge&logo=mail.ru&logoColor=0D1117" /></a>
+  <a href="https://github.com/RishiSakhija"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=FFFFFF" /></a>
 </p>
-
----
-
-## 🎯 Current Focus (2026)
-
-- 🧠 **rishi-OS v0.2** — Distributed agent consensus, WASM sandboxing, multi-cluster federation
-- 🔐 **Zero-Trust Supply Chain** — SLSA Level 3, Sigstore keyless signing, SBOM generation
-- 📊 **Unified Observability** — OpenTelemetry-native, eBPF-enhanced, cost-optimized
-- 🤖 **AI-Augmented Operations** — LLM-assisted incident response, automated runbook generation
-
----
-
-## 🤝 Let's Collaborate
-
-I'm always open to discussing:
-- **Agentic architectures** and multi-agent systems
-- **Platform engineering** and developer experience
-- **Observability** and eBPF-based tooling
-- **Security** and supply chain hardening
-- **Open source** sustainability and governance
 
 <p align="center">
-  <a href="https://cal.com/rishisakhija/30min"><img src="https://img.shields.io/badge/Schedule%20a%20Chat-30%20min-58a6ff?style=for-the-badge&logo=calendly" alt="Schedule a Chat"></a>
+  <sub>🤖 Pure-static profile — no Actions, no tokens, no cron. SVGs in <code>assets/</code> are hand-crafted, versioned, and always in sync.</sub>
 </p>
-
----
-
-<p align="center">
-  <sub>🤖 This profile is <b>autonomously maintained</b> — SVGs regenerated hourly via GitHub Actions • Last sync: <span id="last-sync">loading...</span></sub>
-</p>
-
-<script>
-  // Client-side last sync update (for raw.githack.com / GitHub Pages viewing)
-  fetch('https://api.github.com/repos/RishiSakhija/RishiSakhija/commits?per_page=1&path=.github/workflows/telemetry-sync.yml')
-    .then(r => r.json())
-    .then(d => {
-      if (d[0]) {
-        const date = new Date(d[0].commit.author.date);
-        document.getElementById('last-sync').textContent = date.toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
-      }
-    })
-    .catch(() => document.getElementById('last-sync').textContent = 'check Actions tab');
-</script>
